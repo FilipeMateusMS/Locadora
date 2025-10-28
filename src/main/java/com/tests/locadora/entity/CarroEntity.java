@@ -1,0 +1,62 @@
+package com.tests.locadora.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table( name= "carro")
+public class CarroEntity {
+
+    @Id
+    @GeneratedValue( strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String modelo;
+    private double valorDiaria;
+    private int ano;
+
+    public CarroEntity() {
+    }
+
+    public CarroEntity( String modelo, double valorDiaria, int ano ) {
+        this.modelo = modelo;
+        this.valorDiaria = valorDiaria;
+        this.ano = ano;
+    }
+
+    public CarroEntity( Long id, String modelo, double valorDiaria, int ano ) {
+        this.id = id;
+        this.modelo = modelo;
+        this.valorDiaria = valorDiaria;
+        this.ano = ano;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public double getValorDiaria() {
+        return valorDiaria;
+    }
+
+    public void setValorDiaria(double valorDiaria) {
+        this.valorDiaria = valorDiaria;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+    public int getAno() {
+        return ano;
+    }
+
+    public void setAno(int ano) {
+        this.ano = ano;
+    }
+}
